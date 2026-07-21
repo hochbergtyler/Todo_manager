@@ -1,0 +1,45 @@
+# todo_manager.py
+
+print("*" * 35)
+print("     My To-Do List")
+print("*" * 35)
+tasks = ["Buy groceries", "Finish homework", "Call the dentist"]
+
+# Display current list 
+
+print("1. " + tasks[0])
+print("2. " + tasks[1])
+print("3. " + tasks[2])
+print("\nTotal tasks: " + str(len(tasks)))
+
+print("\nWhat would you like to do?")
+print("1. Add a task")
+print("2. Remove a task")
+
+choice = input("Choice: ")
+
+if choice == "1":
+    new_task = input("Enter new task: ")
+    tasks.append(new_task)
+
+if choice == "2":
+    try:
+        num = int(input("Enter task number to remove: "))
+        if num >= 1 and num <= len(tasks):
+            tasks.pop(num - 1)
+        else:
+            print("Invalid task number.")
+    except:
+        print("Invalid task number.")
+
+# Display updated list 
+print("\nUpdated list:")
+print("1. " + tasks[0])
+print("2. " + tasks[1])
+print("3. " + tasks[2])
+
+# If we added a task, print the fourth task
+if len(tasks) > 3:
+    print("4. " + tasks[3])
+
+print("\nTotal tasks: " + str(len(tasks))) 
